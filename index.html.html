@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0f26">
+<title>數學立體圖形萬花筒 · Prism Lab Pro</title>
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#f4f1ff;
+  --muted:#b8bce0;
+  --edge:#aeb8ff38;
+  --glass:#151a3ac4;
+  --accent:#c7b8ff;
+  --cyan:#85ecff;
+  --gold:#ffd28e;
+  --mint:#87f7dc;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  color:var(--ink);
+  background:radial-gradient(ellipse at 48% 10%,#2e2a5e 0,transparent 55%),linear-gradient(135deg,#070b20,#16112d 58%,#081c30);
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{
+  cursor:pointer;
+  color:inherit;
+  border:1px solid var(--edge);
+  background:#242b4eb8;
+  border-radius:12px;
+  padding:10px 13px;
+  transition:transform .12s,border-color .18s,box-shadow .18s,background .18s;
+}
+button:hover,button:focus-visible{
+  border-color:#a8e8ff;
+  box-shadow:0 0 16px #a4c3ff42;
+  outline:none;
+}
+button:active{transform:scale(.97)}
+button[aria-pressed=true],button.active{
+  background:linear-gradient(125deg,#8874c65c,#4ebad957);
+  border-color:#d8caff;
+  box-shadow:inset 0 0 12px #aaa4ff28,0 0 18px #b0a0ff35;
+}
+button:disabled{opacity:.4;cursor:default;transform:none}
+
+header{
+  height:auto;
+  min-height:76px;
+  display:flex;
+  gap:16px;
+  align-items:center;
+  padding:14px 22px;
+  border-bottom:1px solid var(--edge);
+  background:#0f122be3;
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter:blur(18px);
+}
+.logo{width:42px;height:42px;flex:none;filter:drop-shadow(0 0 10px #a3dfff)}
+h1{
+  font-size:clamp(19px,2.2vw,30px);
+  letter-spacing:.04em;
+  margin:0;
+  font-weight:800;
+  background:linear-gradient(90deg,#fff,#cbb9ff,#9ce9ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:#aeb6e2;font-weight:700}
+.subtitle{color:var(--muted);font-size:12px;margin-top:2px}
+.topnav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.topnav button.qrBtn{
+  background:linear-gradient(125deg,#27486e,#3b2c6b);
+  border-color:#8ae9ff88;
+  color:#d9f8ff;
+  font-weight:700;
+}
+
+.layout{
+  max-width:1700px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr) 315px;
+  gap:14px;
+  padding:16px;
+}
+.panel{
+  background:linear-gradient(145deg,#24294ca8,#10162ec7);
+  border:1px solid var(--edge);
+  border-radius:20px;
+  box-shadow:0 12px 36px #0305184d;
+  overflow:hidden;
+}
+.side,.info{padding:17px}
+.sectionTitle{font-size:12px;color:#b9c7ee;letter-spacing:.13em;margin:0 0 12px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+.topic{
+  display:flex;
+  text-align:left;
+  width:100%;
+  align-items:center;
+  gap:12px;
+  padding:13px 10px;
+  margin-bottom:9px;
+  min-height:74px;
+}
+.topic .symbol{
+  font-size:24px;
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid #ffffff30;
+  border-radius:12px;
+  flex:none;
+  background:#ffffff0d;
+  color:var(--c);
+}
+.topic strong{font-size:15px;display:block}
+.topic small{display:block;color:#bbc1dc;font-size:11px;margin-top:4px;line-height:1.45}
+.topic.active{border-color:var(--c);box-shadow:0 0 20px color-mix(in srgb,var(--c) 32%,transparent)}
+.side hr{border:0;border-top:1px solid var(--edge);margin:16px 0}
+.small{font-size:12px;line-height:1.68;color:var(--muted)}
+
+.stage{
+  scroll-margin-top:95px;
+  position:relative;
+  min-height:530px;
+  height:clamp(530px,64vh,780px);
+  isolation:isolate;
+  background:radial-gradient(ellipse at 50% 44%,#372a6e75,transparent 60%),#090e26;
+  overflow:hidden;
+  border-radius:20px;
+  border:1px solid #a9b8fd55;
+  box-shadow:inset 0 0 60px #111c4e,0 0 22px #6f72ea22;
+}
+.stage canvas,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage video{display:none;opacity:.75}
+.stage.camera video{display:block}
+.stage.camera{background:#0b1625}
+.stage canvas{touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+
+.stageTop{
+  position:absolute;
+  top:14px;
+  left:16px;
+  right:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  pointer-events:none;
+  gap:10px;
+}
+.stageTop>*{pointer-events:auto}
+.sceneLabel{font-size:11px;letter-spacing:.13em;color:#c8cbed}
+.sceneTitle{font-size:21px;margin:4px 0 0;font-weight:800;text-shadow:0 2px 16px #070b20,0 0 20px #bdb4ff}
+.topBadges{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{border:1px solid #aabafa60;background:#0a153cd9;padding:6px 10px;border-radius:20px;font-size:11px;white-space:nowrap;backdrop-filter:blur(6px)}
+.tag:before{content:'●';color:#82f6d7;margin-right:6px}
+.iconMini{padding:6px 10px;border-radius:20px;font-size:11px;background:#0a153cd9;backdrop-filter:blur(6px)}
+
+.stageBottom{
+  position:absolute;
+  bottom:12px;
+  left:12px;
+  right:12px;
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
+  pointer-events:none;
+}
+.stageBottom button{
+  pointer-events:auto;
+  background:#131a38eb;
+  font-size:12px;
+  padding:8px 11px;
+  backdrop-filter:blur(8px);
+}
+.hint{
+  position:absolute;
+  bottom:58px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:11px;
+  color:#e4e4ff;
+  white-space:nowrap;
+  text-shadow:0 1px 6px #000;
+  pointer-events:none;
+  background:#0a102999;
+  padding:3px 10px;
+  border-radius:99px;
+}
+.arCorners{
+  display:none;
+  position:absolute;
+  inset:14%;
+  pointer-events:none;
+  background:
+    linear-gradient(#a2faff,#a2faff) left top/28px 2px,
+    linear-gradient(#a2faff,#a2faff) left top/2px 28px,
+    linear-gradient(#a2faff,#a2faff) right top/28px 2px,
+    linear-gradient(#a2faff,#a2faff) right top/2px 28px,
+    linear-gradient(#a2faff,#a2faff) left bottom/28px 2px,
+    linear-gradient(#a2faff,#a2faff) left bottom/2px 28px,
+    linear-gradient(#a2faff,#a2faff) right bottom/28px 2px,
+    linear-gradient(#a2faff,#a2faff) right bottom/2px 28px;
+  background-repeat:no-repeat;
+}
+.stage.ar .arCorners{display:block}
+.arHud{
+  display:none;
+  position:absolute;
+  top:64px;
+  left:16px;
+  font-size:11px;
+  color:#9ff7ff;
+  background:#071528cc;
+  border:1px solid #7deeff55;
+  padding:5px 10px;
+  border-radius:10px;
+  pointer-events:none;
+}
+.stage.ar .arHud{display:block}
+
+.strip{margin-top:14px;padding:15px}
+.stripHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.stripHead .sectionTitle{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+.tile{text-align:left;padding:9px;min-height:92px;position:relative}
+.tile canvas{width:100%;height:54px;display:block}
+.tile b{display:block;font-size:12px;margin-top:4px}
+.tile small{font-size:10px;color:#aab3d2}
+.tile.done::after{content:'✓';position:absolute;top:7px;right:8px;font-size:11px;color:#87f7dc;font-weight:800}
+
+.info h2{margin:6px 0;font-size:21px;line-height:1.3}
+.info .en{font-size:12px;color:#a5b7ee}
+.formula{
+  margin:14px 0;
+  background:#090e26b5;
+  border:1px solid #aab5fd45;
+  border-radius:13px;
+  padding:12px;
+  display:grid;
+  gap:8px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  font-family:'Cambria Math',Georgia,'Microsoft JhengHei',serif;
+  font-size:16px;
+  color:#fff0ce;
+}
+.note{font-size:14px;line-height:1.78;color:#e4e5f8}
+.example{
+  font-size:13px;
+  padding:11px 12px;
+  border-left:3px solid #8ae4d7;
+  background:#8ae4d712;
+  border-radius:0 10px 10px 0;
+  line-height:1.68;
+  margin:14px 0;
+}
+.control{margin:13px 0}
+.control label{font-size:12px;display:flex;justify-content:space-between;color:#d6daf4;margin-bottom:6px;font-weight:600}
+.control input[type=range]{width:100%;accent-color:#c7b4ff;height:22px;cursor:pointer}
+.control select{width:100%;background:#131c37;border:1px solid var(--edge);padding:9px;border-radius:10px;color:#fff}
+.readout{
+  color:#9cebd9;
+  font-size:12.5px;
+  line-height:1.65;
+  white-space:pre-line;
+  background:#0a162d99;
+  border:1px solid #82f6d733;
+  padding:9px 11px;
+  border-radius:10px;
+}
+.readout:empty{display:none}
+.info hr{border:0;border-top:1px solid var(--edge);margin:16px 0}
+.wide{width:100%;margin-top:8px}
+.btnRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.progress{height:6px;background:#ffffff18;border-radius:6px;overflow:hidden;margin:9px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#bda4ff,#80e4e7);transition:width .3s}
+
+footer{text-align:center;color:#8b95bc;font-size:11px;padding:12px 20px 28px;line-height:1.7}
+
+dialog{
+  width:min(850px,94vw);
+  max-height:89vh;
+  overflow:auto;
+  color:var(--ink);
+  background:#141a34f5;
+  border:1px solid #8e9bd48a;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 20px 80px #000b;
+}
+dialog::backdrop{background:#030717d6;backdrop-filter:blur(7px)}
+dialog h2{margin-top:0;padding-right:70px}
+.close{float:right;padding:7px 12px}
+.notesGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.noteCard{padding:14px;border:1px solid var(--edge);border-radius:12px;background:#ffffff08}
+.noteCard h3{font-size:15px;margin:0 0 8px;color:#e7dfff}
+.noteCard p{font-size:13px;line-height:1.6;margin:5px 0;color:#ccd2ec}
+.quizOptions{display:grid;gap:8px;margin:14px 0}
+.quizOptions button{text-align:left;padding:12px 14px}
+.quizOptions button.correct{border-color:#7af4bb;background:#1c674a}
+.quizOptions button.wrong{border-color:#ff9bb3;background:#6c2b42}
+
+/* QR Code 分享視窗樣式 */
+.qrWrap{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:start;margin-top:10px}
+.qrBox{
+  background:#ffffff;
+  padding:14px;
+  border-radius:16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  box-shadow:0 10px 30px #0006;
+}
+.qrBox svg,.qrBox canvas{width:210px;height:210px;display:block}
+.qrCaption{color:#161d3a;font-size:11px;font-weight:800;margin-top:8px;letter-spacing:.04em;text-align:center}
+.qrField{margin-bottom:12px}
+.qrField label{display:block;font-size:12px;color:#c9d2f5;margin-bottom:5px;font-weight:700}
+.qrField input{
+  width:100%;
+  background:#0b1128;
+  border:1px solid #8ea3eb66;
+  color:#fff;
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:13px;
+}
+.qrField input:focus{border-color:#87ecff;outline:none}
+.qrWarn{
+  background:#ffd28e18;
+  border:1px solid #ffd28e66;
+  color:#ffe3b5;
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:12px;
+}
+.qrActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:30;
+  padding:12px 18px;
+  border:1px solid #8bdcca80;
+  border-radius:14px;
+  background:#14283af2;
+  box-shadow:0 8px 30px #0009;
+  display:none;
+  max-width:92vw;
+  font-size:13px;
+}
+.toast.show{display:block}
+
+/* 手機與平板響應式強化 */
+@media(max-width:1150px){
+  .layout{grid-template-columns:220px minmax(0,1fr)}
+  .info{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .info hr{display:none}
+  .stage{height:60vh}
+}
+@media(max-width:720px){
+  header{padding:11px 12px;position:static;flex-wrap:wrap;gap:8px}
+  .topnav{width:100%;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .topnav button{font-size:11.5px;padding:8px 4px;text-align:center}
+  .layout{display:block;padding:8px}
+  .side{padding:10px;margin-bottom:9px}
+  .topics{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .topic{margin:0;min-height:56px;padding:8px;gap:7px}
+  .topic strong{font-size:12.5px}
+  .topic small{display:none}
+  .topic .symbol{width:28px;height:28px;font-size:18px}
+  .side hr,.side .sideExtra{display:none}
+  .stage{height:440px;min-height:390px;border-radius:16px}
+  .stageTop{left:10px;right:10px;top:10px}
+  .sceneTitle{font-size:16px}
+  .stageBottom{gap:4px;bottom:8px;left:8px;right:8px}
+  .stageBottom button{font-size:11px;padding:7px 8px;border-radius:9px}
+  .hint{bottom:54px;font-size:10px;padding:2px 8px}
+  .strip{margin:9px 0;padding:10px;border-radius:16px}
+  .info{display:block;padding:14px;border-radius:16px}
+  .tiles{grid-template-columns:repeat(3,1fr);gap:6px}
+  .tile{padding:7px;min-height:82px}
+  .tag{font-size:10px;padding:4px 8px}
+  .qrWrap{grid-template-columns:1fr;justify-items:center}
+  .qrBox{width:100%;max-width:250px}
+}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 60 60" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg">
+        <stop stop-color="#83efff"/>
+        <stop offset=".5" stop-color="#c6a9ff"/>
+        <stop offset="1" stop-color="#ffca99"/>
+      </linearGradient>
+    </defs>
+    <path d="M30 4 55 49 5 49Z M30 4 30 37 5 49 M30 37 55 49" fill="#b7a6ff30" stroke="url(#lg)" stroke-width="2.5"/>
+  </svg>
+  <div>
+    <div class="eyebrow">PRISM LAB / INTERACTIVE 3D &amp; AR</div>
+    <h1>數學立體圖形萬花筒</h1>
+    <div class="subtitle">從平面公式到立體空間 · 互動式考前探索（支援手機掃碼即開）</div>
+  </div>
+  <nav class="topnav">
+    <button id="home">⌂ 首頁</button>
+    <button id="notes">▤ 筆記總覽</button>
+    <button id="quiz">◎ 隨機練習</button>
+    <button id="qrShare" class="qrBtn">⊞ 手機掃碼</button>
+    <button id="help">? 說明</button>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="panel side">
+    <div class="sectionTitle">01 / 主題選單</div>
+    <div id="topics" class="topics"></div>
+    <div class="sideExtra">
+      <hr>
+      <div class="sectionTitle">探索進度 <span id="progressPct">0%</span></div>
+      <div id="progressText" class="small"></div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <p class="small">選擇主題後，點選漂浮的水晶模型，或下方的圖形卡片，即可進入獨立觀察模式。</p>
+      <button class="wide" id="random">✧ 隨機探索模型</button>
+      <button class="wide" id="copyLink">🔗 複製目前模型連結</button>
+    </div>
+  </aside>
+
+  <section>
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="scene" aria-label="可拖曳旋轉的數學立體模型"></canvas>
+      <div class="arCorners"></div>
+      <div class="arHud" id="arHud">AR 空間投影框線已啟動</div>
+      <div class="stageTop">
+        <div>
+          <div class="sceneLabel" id="sceneLabel">KALEIDOSCOPE / 01</div>
+          <div class="sceneTitle" id="sceneTitle"></div>
+        </div>
+        <div class="topBadges">
+          <button class="iconMini" id="gyroBtn" title="手機體感傾斜微調視角" aria-pressed="false">🧭 體感</button>
+          <span class="tag" id="modeTag">3D 即時投影</span>
+        </div>
+      </div>
+      <div class="hint" id="hint">拖曳旋轉 · 滾輪／雙指縮放 · 點選模型</div>
+      <div class="stageBottom">
+        <button id="overview">◈ 萬花筒</button>
+        <button id="rotate" aria-pressed="true">⟳ 自動旋轉</button>
+        <button id="explode" aria-pressed="false">✧ 爆炸拆解</button>
+        <button id="flat" aria-pressed="false">▱ 正視圖</button>
+        <button id="ar" aria-pressed="false">⌗ AR 模擬</button>
+        <button id="reset">↺ 重設</button>
+        <button id="full">⛶ 全螢幕</button>
+      </div>
+    </div>
+
+    <div class="panel strip">
+      <div class="stripHead">
+        <div class="sectionTitle">02 / 主題拆解 · 選擇圖形</div>
+        <span class="small" id="count"></span>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <aside class="panel info">
+    <div>
+      <div class="sectionTitle">
+        <span>03 / 數學知識卡</span>
+        <button id="prevModel" style="padding:3px 8px;font-size:11px" title="上一個模型">‹ 上一個</button>
+        <button id="nextModel" style="padding:3px 8px;font-size:11px" title="下一個模型">下一個 ›</button>
+      </div>
+      <div id="details"></div>
+    </div>
+    <div>
+      <hr>
+      <div class="sectionTitle">04 / 互動實驗</div>
+      <div id="controls"></div>
+      <div class="control">
+        <label for="spread">拆解距離 <span id="spreadVal">0%</span></label>
+        <input id="spread" type="range" min="0" max="100" value="0">
+      </div>
+      <div class="control">
+        <label for="zoom">視角縮放 <span id="zoomVal">100%</span></label>
+        <input id="zoom" type="range" min="55" max="180" value="100">
+      </div>
+      <button id="camera" class="wide">▣ 開啟相機背景（實景疊加）</button>
+      <div class="btnRow">
+        <button id="snapshot">📷 截圖存檔</button>
+        <button id="qrCurrent">⊞ 本題 QR 碼</button>
+      </div>
+      <p class="small" style="margin-top:10px">提示：在手機上開啟後，可按「開啟相機背景」將立體幾何疊加在課本或桌面上觀察。</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  PRISM LAB · 高中數學互動視覺化 ｜ 支援單一 HTML 離線運行、網址參數直達特定模型（如 <code>?m=conic</code>）與課堂 QR Code 投影分享。
+</footer>
+
+<dialog id="modal">
+  <button class="close" id="close">✕ 關閉</button>
+  <div id="modalBody"></div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id), PI=Math.PI, TAU=2*PI, rad=x=>x*PI/180, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+/* =========================================================
+   內建純 JS 離線 QR Code 生成器（支援 Byte 模式 UTF-8 / URL）
+   ========================================================= */
+const QRGen = (() => {
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    EXP[i] = x; LOG[x] = i;
+    x <<= 1; if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+  const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+  function rsGenPoly(deg) {
+    let p = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(p.length + 1).fill(0);
+      for (let j = 0; j < p.length; j++) {
+        next[j] ^= p[j];
+        next[j + 1] ^= gfMul(p[j], EXP[i]);
+      }
+      p = next;
+    }
+    return p;
+  }
+  function rsEncode(data, ecLen) {
+    const gen = rsGenPoly(ecLen);
+    const res = new Uint8Array(data.length + ecLen);
+    res.set(data);
+    for (let i = 0; i < data.length; i++) {
+      const coef = res[i];
+      if (coef !== 0) {
+        for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  // Version 1..15 Level L 容量與分塊表 [totalCodewords, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data]
+  const V_INFO = [
+    null,
+    [26, 7, 1, 19, 0, 0],     // V1: 17 bytes
+    [44, 10, 1, 34, 0, 0],    // V2: 32 bytes
+    [70, 15, 1, 55, 0, 0],    // V3: 53 bytes
+    [100, 20, 1, 80, 0, 0],   // V4: 78 bytes
+    [134, 26, 1, 108, 0, 0],  // V5: 106 bytes
+    [172, 18, 2, 68, 0, 0],   // V6: 134 bytes
+    [196, 20, 2, 78, 0, 0],   // V7: 154 bytes
+    [242, 24, 2, 97, 0, 0],   // V8: 192 bytes
+    [292, 30, 2, 116, 0, 0],  // V9: 230 bytes
+    [346, 18, 2, 68, 2, 69],  // V10: 271 bytes
+    [404, 20, 4, 81, 0, 0],   // V11: 321 bytes
+    [466, 24, 2, 92, 2, 93],  // V12: 367 bytes
+    [532, 26, 4, 107, 0, 0],  // V13: 425 bytes
+    [581, 30, 3, 115, 1, 116],// V14: 458 bytes
+    [655, 22, 5, 87, 1, 88]   // V15: 520 bytes
+  ];
+  const ALIGN_POS = [
+    [], [], [6,18], [6,22], [6,26], [6,30], [6,34],
+    [6,22,38], [6,24,42], [6,26,46], [6,28,50], [6,30,54],
+    [6,32,58], [6,34,62], [6,26,46,66], [6,26,48,70]
+  ];
+
+  function createMatrix(ver) {
+    const size = ver * 4 + 17;
+    const mat = Array.from({length: size}, () => new Int8Array(size)); // 0=empty, 1=black, -1=white
+    const func = Array.from({length: size}, () => new Uint8Array(size));
+
+    const setFunc = (r, c, val) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mat[r][c] = val ? 1 : -1;
+        func[r][c] = 1;
+      }
+    };
+    const drawFinder = (r, c) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const onEdge = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          setFunc(r + dr, c + dc, inBox && (onEdge || inCore));
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    for (let i = 8; i < size - 8; i++) {
+      setFunc(6, i, i % 2 === 0);
+      setFunc(i, 6, i % 2 === 0);
+    }
+
+    const ap = ALIGN_POS[ver];
+    for (let r of ap) {
+      for (let c of ap) {
+        if (func[r][c]) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+      }
+    }
+
+    // Reserve format & version bits
+    for (let i = 0; i < 9; i++) {
+      if (!func[8][i]) setFunc(8, i, false);
+      if (!func[i][8]) setFunc(i, 8, false);
+    }
+    for (let i = 0; i < 8; i++) {
+      setFunc(8, size - 1 - i, false);
+      setFunc(size - 1 - i, 8, false);
+    }
+    setFunc(size - 8, 8, true);
+
+    if (ver >= 7) {
+      let rem = ver;
+      for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+      const bits = (ver << 12) | rem;
+      for (let i = 0; i < 18; i++) {
+        const bit = ((bits >>> i) & 1) === 1;
+        const a = Math.floor(i / 3), b = size - 11 + (i % 3);
+        setFunc(a, b, bit);
+        setFunc(b, a, bit);
+      }
+    }
+    return {size, mat, func};
+  }
+
+  function writeFormat(mat, size, mask) {
+    // Level L = 01
+    let data = (1 << 3) | mask;
+    let rem = data;
+    for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    const bits = ((data << 10) | rem) ^ 0x5412;
+    for (let i = 0; i < 15; i++) {
+      const bit = ((bits >>> i) & 1) ? 1 : -1;
+      if (i < 6) mat[i][8] = bit;
+      else if (i < 8) mat[i + 1][8] = bit;
+      else mat[size - 15 + i][8] = bit;
+
+      if (i < 8) mat[8][size - 1 - i] = bit;
+      else if (i < 9) mat[8][15 - i] = bit;
+      else mat[8][14 - i] = bit;
+    }
+  }
+
+  function generate(text) {
+    const bytes = new TextEncoder().encode(text);
+    let ver = 1;
+    while (ver < V_INFO.length) {
+      const info = V_INFO[ver];
+      const dataCap = info[2] * info[3] + info[4] * info[5];
+      const headerBytes = ver <= 9 ? 2 : 3;
+      if (bytes.length + headerBytes <= dataCap) break;
+      ver++;
+    }
+    if (ver >= V_INFO.length) throw new Error('網址過長，請縮短網址後再產生 QR Code');
+
+    const [totalCw, ecLen, g1B, g1D, g2B, g2D] = V_INFO[ver];
+    const dataCap = g1B * g1D + g2B * g2D;
+
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    };
+    pushBits(0b0100, 4); // Byte mode
+    pushBits(bytes.length, ver <= 9 ? 8 : 16);
+    for (let b of bytes) pushBits(b, 8);
+    pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataCw = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let v = 0;
+      for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+      dataCw.push(v);
+    }
+    const pads = [0xec, 0x11];
+    let pi = 0;
+    while (dataCw.length < dataCap) dataCw.push(pads[pi++ % 2]);
+
+    const blocks = [], ecBlocks = [];
+    let offset = 0;
+    for (let i = 0; i < g1B; i++) {
+      const b = new Uint8Array(dataCw.slice(offset, offset + g1D));
+      offset += g1D;
+      blocks.push(b);
+      ecBlocks.push(rsEncode(b, ecLen));
+    }
+    for (let i = 0; i < g2B; i++) {
+      const b = new Uint8Array(dataCw.slice(offset, offset + g2D));
+      offset += g2D;
+      blocks.push(b);
+      ecBlocks.push(rsEncode(b, ecLen));
+    }
+
+    const finalCw = [];
+    const maxD = Math.max(g1D, g2D);
+    for (let i = 0; i < maxD; i++) {
+      for (let b of blocks) if (i < b.length) finalCw.push(b[i]);
+    }
+    for (let i = 0; i < ecLen; i++) {
+      for (let eb of ecBlocks) finalCw.push(eb[i]);
+    }
+
+    const {size, mat, func} = createMatrix(ver);
+    let bitIdx = 0, up = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) {
+        const r = up ? size - 1 - vert : vert;
+        for (let lr = 0; lr < 2; lr++) {
+          const c = right - lr;
+          if (!func[r][c]) {
+            const cw = finalCw[bitIdx >>> 3] || 0;
+            const bit = ((cw >>> (7 - (bitIdx & 7))) & 1) === 1;
+            const mask = ((r + c) % 2) === 0;
+            mat[r][c] = (bit ^ mask) ? 1 : -1;
+            bitIdx++;
+          }
+        }
+      }
+      up = !up;
+    }
+    writeFormat(mat, size, 0);
+    return {size, mat};
+  }
+
+  function toSVG(text, margin = 3) {
+    const {size, mat} = generate(text);
+    const full = size + margin * 2;
+    let d = '';
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (mat[r][c] === 1) d += `M${c + margin},${r + margin}h1v1h-1z`;
+      }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${full} ${full}" shape-rendering="crispEdges"><rect width="${full}" height="${full}" fill="#ffffff"/><path d="${d}" fill="#0f1533"/></svg>`;
+  }
+
+  return {generate, toSVG};
+})();
+
+/* =========================================================
+   數學課程資料庫
+   ========================================================= */
+const groups=[
+  {name:'多項式',en:'Polynomials',symbol:'ƒ(x)',color:'#cdb3ff',desc:'除法、判別式、函數圖形',items:[]},
+  {name:'三角比',en:'Trigonometry',symbol:'△',color:'#ffcb9f',desc:'特殊角、正餘弦、面積',items:[]},
+  {name:'數 B 加強專區',en:'Math B',symbol:'◎',color:'#8ce9d8',desc:'球面、比例、圓錐、透視',items:[]},
+  {name:'空間中的平面與直線',en:'3D Analytic Geometry',symbol:'▱',color:'#91c8ff',desc:'平面、直線、距離、夾角',items:[]}
+];
+const range=(key,label,min,max,step,value)=>({key,label,min,max,step,value}),
+      select=(key,label,options,value)=>({key,label,options,value});
+function item(g,id,title,en,formula,note,example,model,params=[],read=null){
+  const o={g,id,title,en,formula,note,example,model,params,read};
+  groups[g].items.push(o);
+  return o;
+}
+
+item(0,'division','除法原理','Division Algorithm',['f(x) = g(x)q(x) + r(x)','deg r(x) < deg g(x) 或 r(x) = 0'],'被除式等於除式乘商式再加餘式（除式不為零）。以玻璃代數積木拆開乘積與餘項。','例：x²+3x+5=(x+1)(x+2)+3。','blocks');
+item(0,'discriminant','判別式','Discriminant',['D = b² − 4ac','D > 0：兩相異實根；D = 0：重根；D < 0：無實根'],'移動常數項 c，觀察拋物線與 x 軸交點數改變。模型採 y=x²+c。','例：x²−4=0 有兩實根 ±2。','quad',[range('c','常數項 c',-3,3,.25,-1)],p=>`D = ${(-4*p.c).toFixed(2)}；${p.c<0?'兩相異實根 x=±'+Math.sqrt(-p.c).toFixed(2):p.c===0?'一個重根 x=0':'無實根'}`);
+item(0,'remainder','餘式與因式定理','Remainder & Factor Theorems',['f(x) ÷ (x−a) 的餘式 = f(a)','(x−a) 為因式 ⇔ f(a)=0','f(x) ÷ (ax−b) 的餘式 = f(b/a)，a≠0'],'移動 a，看曲線上的點 (a,f(a))。以 f(x)=x²−1 示範。','例：f(2)=3，因此除以 x−2 的餘式是 3。','remainder',[range('a','代入值 a',-2,2,.25,1)],p=>`f(${p.a}) = ${(p.a*p.a-1).toFixed(2)}；${Math.abs(p.a*p.a-1)<1e-8?'x−a 是因式':'x−a 不是因式'}`);
+item(0,'quadratic','二次函數圖形','Quadratic Function',['y = a(x−h)²+k，a≠0','頂點 (h,k) = (−b/2a, (4ac−b²)/4a)','對稱軸 x = h = −b/2a'],'a 決定開口方向及寬窄，h、k 決定頂點位置。','例：y=2(x−1)²−1，頂點 (1,−1)。','quad',[select('sign','開口方向',['向上','向下'],'向上'),range('a','開口係數 |a|',.5,2,.25,1),range('h','水平位移 h',-1,1,.25,0),range('k','垂直位移 k',-1.5,1.5,.25,0)],p=>`頂點 (${p.h}, ${p.k})；對稱軸 x=${p.h}`);
+item(0,'cubic','三次函數圖形','Cubic Function',['y = a(x−h)³+p(x−h)+k，a≠0','對稱中心 (h,k)'],'最高次係數 a>0 時，整體由左下到右上；a<0 則相反。p 會改變局部曲線形狀。','例：y=x³−x，對稱中心為原點。','cubic',[select('sign','最高次係數 a',['正','負'],'正'),range('p','一次項係數 p',-2,2,.25,-.75),range('h','水平位移 h',-.7,.7,.1,0),range('k','垂直位移 k',-.7,.7,.1,0)]);
+item(0,'parity','奇函數與偶函數','Odd & Even Functions',['偶函數：f(−x)=f(x)，對稱於 y 軸','奇函數：f(−x)=−f(x)，對稱於原點'],'觀察兩個對稱點的座標變化；紫色曲線為偶函數，青色為奇函數（分別切換）。','例：x² 為偶函數，x³ 為奇函數。','parity',[select('type','函數種類',['偶函數 x²','奇函數 x³'],'偶函數 x²')]);
+item(1,'trig','三角比定義','Trigonometric Ratios',['sin θ = 對邊/斜邊 = a/c','cos θ = 鄰邊/斜邊 = b/c','tan θ = 對邊/鄰邊 = a/b'],'固定斜邊，調整銳角 θ，觀察對邊、鄰邊變化。玻璃厚度只是視覺化效果。','例：3–4–5 三角形，sin θ=3/5。','triangle',[range('theta','角度 θ',5,85,1,35)],p=>`sin θ = ${Math.sin(rad(p.theta)).toFixed(3)}\ncos θ = ${Math.cos(rad(p.theta)).toFixed(3)}\ntan θ = ${Math.tan(rad(p.theta)).toFixed(3)}`);
+item(1,'special','特殊角三角比值','Special Angles',['30°：sin=1/2；cos=√3/2；tan=√3/3','45°：sin=cos=√2/2；tan=1','60°：sin=√3/2；cos=1/2；tan=√3'],'選擇特殊角，觀察直角三角形的比例。','例：30°–60°–90° 三角形邊長比 1:√3:2。','triangle',[select('theta','特殊角',['30','45','60'],'30')],p=>`θ=${p.theta}°；sin=${Math.sin(rad(+p.theta)).toFixed(3)}；cos=${Math.cos(rad(+p.theta)).toFixed(3)}`);
+item(1,'identity','基本關係式','Trigonometric Identities',['sin²θ + cos²θ = 1','tan θ = sin θ / cos θ（cos θ≠0）','sin(90°−θ)=cos θ'],'單位圓上的點座標為 (cos θ,sin θ)，畢氏定理對應平方和等於 1。','例：sin θ=3/5，若 θ 為銳角，cos θ=4/5。','unit',[range('theta','角度 θ',0,360,1,40)],p=>`sin²θ+cos²θ = ${(Math.sin(rad(p.theta))**2+Math.cos(rad(p.theta))**2).toFixed(3)}`);
+item(1,'quadrants','各象限正負','Quadrant Signs',['I：sin、cos、tan 全正','II：sin 正；III：tan 正；IV：cos 正'],'在座標軸上須個別判斷；cos θ=0 時 tan θ 無定義。拖動角度看單位圓。','口訣：一全正、二正弦、三正切、四餘弦。','unit',[range('theta','角度 θ',0,360,1,135)],p=>{let a=rad(p.theta),s=Math.sin(a),c=Math.cos(a);return `sin ${Math.abs(s)<1e-8?'=0':s>0?'正':'負'}；cos ${Math.abs(c)<1e-8?'=0':c>0?'正':'負'}；tan ${Math.abs(c)<1e-8?'無定義':Math.abs(s)<1e-8?'=0':s/c>0?'正':'負'}`});
+item(1,'laws','正弦與餘弦定理','Sine & Cosine Rules',['a/sin A = b/sin B = c/sin C = 2R','a² = b²+c²−2bc cos A'],'一般三角形：a、b、c 分別為 A、B、C 的對邊。調整夾角 A，觀察對邊長度。','例：b=c=2，A=60° 時 a=2。','oblique',[range('theta','夾角 A',20,150,1,60)],p=>`固定 b=c=2；a=${Math.sqrt(8-8*Math.cos(rad(p.theta))).toFixed(3)}`);
+item(1,'area','三角形面積公式','Triangle Area',['Δ = ½bc sin A = ½ac sin B = ½ab sin C','Δ = abc/(4R) = rs','Δ = √[s(s−a)(s−b)(s−c)]，s=(a+b+c)/2'],'分離三角形、底邊及垂直高度，觀察 ½ 底×高。R 為外接圓半徑，r 為內切圓半徑。','例：b=c=2、A=90°，面積=2。','oblique',[range('theta','夾角 A',20,150,1,80)],p=>`固定 b=c=2；Δ=${(2*Math.sin(rad(p.theta))).toFixed(3)}`);
+item(2,'sphere','球面座標','Spherical Coordinates',['x=r cosβ cosα；y=r cosβ sinα','z=r sinβ','同緯度弧長 r cosβ |Δα|；同經度弧長 r|Δβ|（弧度）','對蹠點沿大圓距離 πr'],'α 為經度（東正西負），β 為緯度（北正南負）。模型使用 z 為數學垂直軸。','例：α=0、β=0 時 P=(r,0,0)。同緯度弧線不一定是最短路徑。','sphere',[range('alpha','經度 α',-180,180,1,40),range('beta','緯度 β',-90,90,1,30)],p=>`r=1（示意縮放）；P=(${(Math.cos(rad(p.beta))*Math.cos(rad(p.alpha))).toFixed(2)}, ${(Math.cos(rad(p.beta))*Math.sin(rad(p.alpha))).toFixed(2)}, ${Math.sin(rad(p.beta)).toFixed(2)})`);
+item(2,'gold','黃金比例','Golden Ratio',['PA/PB = AB/PA = φ（PA>PB）','φ²−φ−1=0；φ=(1+√5)/2 ≈ 1.618','黃金矩形：長:寬=φ:1'],'觀察黃金矩形依序分割正方形，四分之一圓弧拼出近似黃金螺旋。','例：寬 10 cm 的黃金矩形，長約 16.18 cm。','gold');
+item(2,'conic','圓錐曲線','Conic Sections',['垂直於軸：圓','斜切且只交單側、不平行母線：橢圓','平行母線：拋物線','交兩側圓錐面：雙曲線'],'選擇切面，觀察雙圓錐與平面的交線。模型呈現有限範圍，截線可延伸。','切面不通過圓錐頂點時，避免退化圓錐曲線。','conic',[select('type','切面類型',['圓','橢圓','拋物線','雙曲線'],'橢圓')]);
+item(2,'perspective','透視原理','Perspective',['BC/OH = PB/PH','CD/MN = HB/HN'],'相似三角形：畫面上的物體高度與實際高度之比等於畫布與眼睛距離除以物體與眼睛距離（雙物體示意）。','例：眼睛到畫布距離 1，物體距離 3，像高是實物的 1/3。','perspective',[range('d','眼睛到物體距離',2,4,.1,3)],p=>`眼睛到畫布距離固定 1；像高/物高=${(1/p.d).toFixed(3)}`);
+item(2,'silver','白銀比例','Silver Ratio / ISO Paper',['本講義所稱白銀比例：√2:1 ≈ 1.414:1','A0 面積 = 1 m²','Aₙ 對摺（沿長邊中點切半）→ Aₙ₊₁'],'ISO A 系列紙張的長寬比為 √2:1，對半後比例保持。圖中展示相鄰尺寸，拆解後便於比較。','例：A4 對半為兩張 A5（名義尺寸可能四捨五入）。','silver');
+item(3,'plane','平面方程式','Plane Equation',['a(x−x₀)+b(y−y₀)+c(z−z₀)=0','ax+by+cz+d=0；法向量 n=(a,b,c)','截距式 x/A+y/B+z/C=1（截距非零）'],'一個點與非零法向量可決定平面。法向量垂直於整個平面。','例：z=1 的法向量為 (0,0,1)。','plane',[range('tilt','平面傾角',-60,60,1,25)]);
+item(3,'planes','兩平面關係','Two Planes',['cos θ=|n₁·n₂|/(|n₁||n₂|)','n₁ ∥ n₂：平行或重合','n₁ ⟂ n₂：垂直'],'調整兩平面夾角，觀察法向量以及交線；0° 時本例平面重合。','例：xy 平面與 yz 平面互相垂直。','planes',[range('theta','夾角 θ',0,90,1,55)],p=>`平面夾角 ${p.theta}°；${p.theta===0?'本例重合':p.theta===90?'垂直':'相交'}`);
+item(3,'pointplane','點到平面距離','Point–Plane Distance',['d(A,E)=|ax₀+by₀+cz₀+d|/√(a²+b²+c²)','平行平面距離 = |d₁−d₂|/√(a²+b²+c²)（係數相同）'],'點到平面的最短路徑是垂線。本模型平面為 z=0（數學座標）。','例：P=(0,0,2) 到 xy 平面距離為 2。','pointplane',[range('d','點的高度',.2,2.5,.1,1.5)],p=>`垂直距離 d=${p.d.toFixed(1)}`);
+item(3,'line','直線方程式','Line Equation',['(x−x₀)/l=(y−y₀)/m=(z−z₀)/n（非零分母）','(x,y,z)=(x₀,y₀,z₀)+t(l,m,n)','兩相交平面的交線方向 v ∥ n₁×n₂'],'若方向向量某分量為零，該座標固定，不可直接除以零。滑動 t 看點沿直線移動。','例：P=(0,0,0)，v=(1,1,1)，t=1 時為 (1,1,1)。','line',[range('t','參數 t',-1.5,1.5,.1,.6)],p=>`P=(${p.t.toFixed(1)}, ${p.t.toFixed(1)}, ${p.t.toFixed(1)})`);
+item(3,'lines','兩直線關係','Two Lines',['方向平行且有共同點 → 重合','方向平行且無共同點 → 平行','方向不平行且有共同點 → 相交','方向不平行且無共同點 → 歪斜'],'切換四種關係，旋轉模型觀察真正的空間位置；投影看似交叉不代表相交。','歪斜線必定不共平面。','lines',[select('type','直線關係',['相交','平行','重合','歪斜'],'歪斜')]);
+item(3,'lineplane','直線與平面','Line & Plane',['v ∥ n ⇒ L ⟂ E','v·n=0 ⇒ L ∥ E 或 L 在 E 上','將直線參數式代入平面方程式判斷'],'切換垂直、斜交、平行及包含四種關係。','若 v·n≠0，直線與平面恰有一交點。','lineplane',[select('type','關係',['斜交','垂直','平行','在平面上'],'斜交')]);
+item(3,'pointline','點到直線距離','Point–Line Distance',['設 H 為垂足，PH·v=0','d(P,L)=|PH|'],'移動點 P 到直線的垂直距離，觀察垂足及直角。','例：P=(0,2,0) 到 x 軸距離為 2。','pointline',[range('d','垂直距離',.2,2.5,.1,1.5)],p=>`d(P,L)=${p.d.toFixed(1)}`);
+item(3,'skew','歪斜線距離','Skew Line Distance',['P∈L₁，Q∈L₂；PQ⊥v₁ 且 PQ⊥v₂','公垂線方向 v = v₁×v₂'],'旋轉兩條歪斜線，看兩線之間唯一公垂線段。本例兩線方向分別沿 x、y 軸。','例：兩線分別位於高度 0 與 2，且水平投影相交，距離為 2。','skew',[range('d','兩線高度差',.3,2.5,.1,1.4)],p=>`公垂線距離=${p.d.toFixed(1)}`);
+
+const all=groups.flatMap(g=>g.items), defaults=o=>Object.fromEntries(o.params.map(p=>[p.key,p.value]));
+const V=(x=0,y=0,z=0)=>[x,y,z], add=(a,b)=>a.map((x,i)=>x+b[i]), mul=(a,s)=>a.map(x=>x*s), sub=(a,b)=>a.map((x,i)=>x-b[i]), norm=a=>Math.hypot(...a), lerp=(a,b,t)=>add(a,mul(sub(b,a),t));
+const C={purple:'#d5a5ff',blue:'#83d8ff',pink:'#ff9cce',gold:'#ffcf8c',mint:'#85f5db',white:'#e4eeff',dim:'#8396ca'};
+
+function make(o,p=defaults(o)){
+ let list=[],part='main';
+ const P=(type,pts,color,opt={})=>list.push({type,pts,color,part,...opt});
+ const line=(pts,c=C.blue,w=1.7,dash=false)=>P('line',pts,c,{w,dash});
+ const face=(pts,c=C.purple,alpha=.17)=>P('face',pts,c,{alpha});
+ const label=(pt,t,c=C.white)=>P('text',[pt],c,{t});
+ const dot=(pt,t='',c=C.gold)=>{P('dot',[pt],c);if(t)label(add(pt,V(.1,.13,0)),t,c)};
+ const path=(fn,a,b,n=64,c=C.pink,w=2.7)=>line(Array.from({length:n+1},(_,i)=>fn(a+(b-a)*i/n)),c,w);
+ const arrow=(a,b,c=C.blue,t='')=>{line([a,b],c,2.4);let d=sub(b,a),l=norm(d)||1,u=mul(d,1/l),v=Math.abs(u[1])>.8?V(1,0,0):V(0,1,0),q=add(b,mul(u,-.16));face([b,add(q,mul(v,.09)),add(q,mul(v,-.09))],c,.8);if(t)label(add(b,mul(u,.13)),t,c)};
+ function axes(three=false){part='axes';arrow(V(-2.1,0),V(2.1,0),C.dim,'x');arrow(V(0,-2.1),V(0,2.1),C.dim,three?'z':'y');if(three)arrow(V(0,0,-2.1),V(0,0,2.1),C.dim,'y');label(V(-.13,-.15),'O',C.dim);part='main'}
+ function gridXY(){part='grid';for(let i=-2;i<=2;i+=.5){line([V(i,-2,-.025),V(i,2,-.025)],'#384c80',.55);line([V(-2,i,-.025),V(2,i,-.025)],'#384c80',.55)}face([V(-2,-2,-.04),V(2,-2,-.04),V(2,2,-.04),V(-2,2,-.04)],C.blue,.045);part='main'}
+ function plane(a=0,y=0,c=C.blue,s=1.8){let t=rad(a),u=V(Math.cos(t),Math.sin(t),0),v=V(0,0,1),q=V(0,y,0);let at=(i,j)=>add(q,add(mul(u,i),mul(v,j)));face([at(-s,-s),at(s,-s),at(s,s),at(-s,s)],c,.19);for(let i=-s;i<=s+.001;i+=s/3){line([at(i,-s),at(i,s)],c,.65);line([at(-s,i),at(s,i)],c,.65)}return {q,n:V(-Math.sin(t),Math.cos(t),0)}}
+ function prism(poly,c=C.gold,z=.14){let f=poly.map(v=>add(v,V(0,0,z))),b=poly.map(v=>add(v,V(0,0,-z)));face(b,c,.12);for(let i=0;i<f.length;i++)face([f[i],f[(i+1)%f.length],b[(i+1)%f.length],b[i]],c,.22);face(f,c,.22);line([...f,f[0]],c,2.2)}
+ const right=(a,b,c,col=C.white)=>line([add(a,b),add(add(a,b),c),add(a,c)],col,1.5);
+ let m=o.model;
+ if(m==='blocks'){let rect=(x,y,w,h,c,t)=>{prism([V(x,y),V(x+w,y),V(x+w,y+h),V(x,y+h)],c,.2);label(V(x+w/2,y+h/2,.26),t)};part='product';rect(-1.9,-1,2,2,C.purple,'g·q');part='remainder';rect(.3,-1,1.2,.65,C.gold,'r');part='dividend';label(V(0,1.55),'f = g·q + r');label(V(-.9,-1.35),'乘積');label(V(.9,-1.35),'餘式');}
+ else if(['quad','cubic','parity','remainder'].includes(m)){gridXY();axes();let fn,h=0,k=0;if(m==='quad'){h=p.h||0;k=p.c??p.k??0;let a=(p.a||1)*(p.sign==='向下'?-1:1);fn=x=>a*(x-h)**2+k}else if(m==='cubic'){h=p.h;k=p.k;fn=x=>(p.sign==='負'?-1:1)*(x-h)**3+p.p*(x-h)+k}else if(m==='parity'){fn=p.type.startsWith('偶')?x=>x*x:x=>x*x*x}else fn=x=>x*x-1;part='curve';let pts=[];for(let i=0;i<=160;i++){let x=-2+4*i/160,y=fn(x);if(Math.abs(y)<=2.08)pts.push(V(x,y,.04));else if(pts.length){line(pts,C.pink,3.4);pts=[]}}if(pts.length>1)line(pts,C.pink,3.4);part='features';if(m==='quad'){if(Math.abs(k)<=2.1)dot(V(h,k,.05),'頂點',C.gold);line([V(h,-2),V(h,2)],C.gold,1.5,true);if(o.id==='discriminant'&&p.c<=0){let a=Math.sqrt(-p.c);dot(V(a,0,.05),'根');if(a)dot(V(-a,0,.05),'根')}}if(m==='cubic')dot(V(h,k,.05),'(h,k)');if(m==='parity'){let x=.85;dot(V(x,fn(x),.05),'P');dot(V(-x,fn(-x),.05),'P′',C.mint);if(p.type.startsWith('偶'))line([V(0,-2),V(0,2)],C.mint,1.5,true);else dot(V(0,0,.05),'對稱中心',C.mint)}if(m==='remainder'){let a=p.a,y=fn(a);if(Math.abs(y)>2.1){label(V(0,1.6),'f(a)='+y.toFixed(2));}else{dot(V(a,y,.05),'(a,f(a))');line([V(a,0),V(a,y,.05)],C.gold,1.5,true)}}}
+ else if(m==='triangle'||m==='unit'){let t=rad(+p.theta),r=1.75,B=V(r*Math.cos(t),0),D=V(r*Math.cos(t),r*Math.sin(t));if(m==='unit'){gridXY();axes();part='circle';path(a=>V(r*Math.cos(a),r*Math.sin(a),0),0,TAU,100,C.blue,2);['I','II','III','IV'].forEach((v,i)=>label(V(1.38*Math.cos(PI/4+i*PI/2),1.38*Math.sin(PI/4+i*PI/2)),v,C.dim))}part='triangle';prism([V(),B,D],C.gold,.07);part='sides';line([V(),B],C.mint,3);line([B,D],C.pink,3);line([V(),D],C.gold,3);label(add(mul(B,.5),V(0,-.2)),m==='unit'?'cos θ':'b');label(add(lerp(B,D,.5),V(B[0]>=0?.16:-.22,0)),m==='unit'?'sin θ':'a');label(add(mul(D,.5),V(-.15,.17)),m==='unit'?'r=1':'c');if(m==='triangle')right(B,V(-.13,0),V(0,.13));part='angle';path(a=>V(.38*Math.cos(a),.38*Math.sin(a),.1),0,t,40,C.white,2);label(V(.57*Math.cos(t/2),.57*Math.sin(t/2),.12),'θ');dot(D,'P')}
+ else if(m==='oblique'){let t=rad(p.theta),A=V(-.7,-.7),B=V(1.3,-.7),D=add(A,V(2*Math.cos(t),2*Math.sin(t)));part='triangle';prism([A,B,D],C.gold,.12);part='sides';line([A,B,D,A],C.gold,2.5);label(add(mul(add(A,B),.5),V(0,-.2)),'c');label(add(mul(add(A,D),.5),V(-.17,.1)),'b');label(add(mul(add(B,D),.5),V(.17,.15)),'a');dot(A,'A');dot(B,'B');dot(D,'C');path(v=>add(A,V(.36*Math.cos(v),.36*Math.sin(v),.14)),0,t,30,C.mint,2);part='height';let H=V(D[0],A[1]);line([D,H],C.mint,2,true);if(H[0]<A[0])line([H,A],C.dim,1,true);if(H[0]>B[0])line([B,H],C.dim,1,true);right(H,V(.12,0),V(0,.12),C.mint);label(add(lerp(D,H,.5),V(.14,0)),'h',C.mint)}
+ else if(m==='sphere'){axes(true);let R=1.55,a=rad(p.alpha),b=rad(p.beta),q=V(R*Math.cos(b)*Math.cos(a),R*Math.sin(b),R*Math.cos(b)*Math.sin(a)),h=V(q[0],0,q[2]);part='globe';for(let j=0;j<12;j++){let lon=j*TAU/12;path(t=>V(R*Math.cos(t)*Math.cos(lon),R*Math.sin(t),R*Math.cos(t)*Math.sin(lon)),-PI/2,PI/2,35,C.blue,.8)}for(let j=-60;j<=60;j+=30){let lat=rad(j);path(t=>V(R*Math.cos(lat)*Math.cos(t),R*Math.sin(lat),R*Math.cos(lat)*Math.sin(t)),0,TAU,60,j===0?C.mint:C.blue,j===0?2:.8)}for(let j=0;j<8;j++){let l=j*TAU/8,l2=(j+1)*TAU/8;face([V(0,R,0),V(R*Math.cos(l),0,R*Math.sin(l)),V(R*Math.cos(l2),0,R*Math.sin(l2))],C.blue,.035);face([V(0,-R,0),V(R*Math.cos(l),0,R*Math.sin(l)),V(R*Math.cos(l2),0,R*Math.sin(l2))],C.purple,.035)}part='radius';arrow(V(),q,C.gold,'r');line([q,h,V()],C.mint,1.5,true);dot(q,'P');part='angles';path(t=>V(.62*Math.cos(t),0,.62*Math.sin(t)),0,a,36,C.pink,2.6);path(t=>V(.95*Math.cos(t)*Math.cos(a),.95*Math.sin(t),.95*Math.cos(t)*Math.sin(a)),0,b,36,C.gold,2.6);label(V(.77*Math.cos(a/2),0,.77*Math.sin(a/2)),'α');label(V(1.05*Math.cos(b/2)*Math.cos(a),1.05*Math.sin(b/2),1.05*Math.cos(b/2)*Math.sin(a)),'β')}
+ else if(m==='gold'||m==='silver'){let ratio=m==='gold'?(1+Math.sqrt(5))/2:Math.SQRT2,w=3.1,h=w/ratio,x=-w/2,y=-h/2;part='frame';prism([V(x,y),V(x+w,y),V(x+w,y+h),V(x,y+h)],C.gold,.09);label(V(0,y-.25),m==='gold'?'φ : 1':'√2 : 1');if(m==='silver'){part='halves';for(let i=0;i<2;i++){let xx=x+i*w/2;prism([V(xx,y,.14),V(xx+w/2,y,.14),V(xx+w/2,y+h,.14),V(xx,y+h,.14)],i?C.blue:C.mint,.035);label(V(xx+w/4,0,.2),'A5')}line([V(0,y,.2),V(0,y+h,.2)],C.white,2,true);label(V(0,y+h+.2),'A4')}else{part='squares';let X=x,Y=y,W=w,H=h;for(let i=0;i<7;i++){let s=Math.min(W,H),dir=i%4,xx=dir===2?X+W-s:X,yy=dir===3?Y+H-s:Y;let ps=[V(xx,yy,.16),V(xx+s,yy,.16),V(xx+s,yy+s,.16),V(xx,yy+s,.16)];face(ps,[C.gold,C.pink,C.purple,C.blue][dir],.13);line([...ps,ps[0]],C.gold,1.1);let centers=[V(xx+s,yy+s),V(xx,yy+s),V(xx,yy),V(xx+s,yy)][dir],start=[PI,1.5*PI,0,PI/2][dir];path(t=>add(centers,V(s*Math.cos(t),s*Math.sin(t),.19)),start,start+PI/2,30,C.gold,2.1);if(dir===0){X+=s;W-=s}else if(dir===1){Y+=s;H-=s}else if(dir===2)W-=s;else H-=s}}}
+ else if(m==='conic'){let slope={'圓':0,'橢圓':.55,'拋物線':1,'雙曲線':1.6}[p.type],k=.65,R=1.7;part='cone';for(let s of [-1,1]){for(let i=0;i<36;i++){let a=i*TAU/36,b=(i+1)*TAU/36;let A=V(R*Math.cos(a),s*R,R*Math.sin(a)),B=V(R*Math.cos(b),s*R,R*Math.sin(b));face([V(),A,B],s===1?C.purple:C.blue,.085);if(i%3===0)line([V(),A],C.blue,.8)}for(let r=.45;r<=R;r+=.4)path(a=>V(r*Math.cos(a),s*r,r*Math.sin(a)),0,TAU,60,C.blue,.7);path(a=>V(R*Math.cos(a),s*R,R*Math.sin(a)),0,TAU,80,C.purple,2)}part='cut';let at=(x,z)=>V(x,k+slope*x,z);face([at(-1.65,-1.65),at(1.65,-1.65),at(1.65,1.65),at(-1.65,1.65)],C.mint,.2);part='intersection';for(let sign of [-1,1]){let pts=[];for(let i=0;i<=500;i++){let x=-1.7+3.4*i/500,y=k+slope*x,z2=y*y-x*x;if(z2>=0&&Math.abs(y)<=R&&Math.sqrt(z2)<=1.65){pts.push(V(x,y,sign*Math.sqrt(z2)))}else if(pts.length){line(pts,C.gold,3);pts=[]}}if(pts.length)line(pts,C.gold,3)}if(slope===0)path(a=>V(k*Math.cos(a),k,k*Math.sin(a)),0,TAU,100,C.gold,3);label(V(0,-1.95),'雙圓錐 ∩ 平面')}
+ else if(m==='perspective'){let d=p.d,eye=V(-1.7,.35),x=-1.7+d*.84,screen=-.86,top=V(x,1.25),bottom=V(x,-1.25),t=1/d,A=lerp(eye,top,t),B=lerp(eye,bottom,t);part='screen';face([V(screen,-1.45,-.7),V(screen,1.45,-.7),V(screen,1.45,.7),V(screen,-1.45,.7)],C.blue,.18);label(V(screen,1.58),'畫布');part='object';line([top,bottom],C.gold,5);label(add(top,V(.1,.15)),'M');label(add(bottom,V(.1,-.15)),'N');part='rays';dot(eye,'O');line([eye,top],C.pink,2);line([eye,bottom],C.pink,2);line([A,B],C.mint,5);dot(A,'D');dot(B,'C')}
+ else if(m==='plane'||m==='planes'||m==='pointplane'||m==='lineplane'){axes(true);part='plane1';let a=m==='plane'?p.tilt:0,pl=plane(a,0,C.blue,1.55);if(m==='plane'){part='normal';arrow(V(),mul(pl.n,1.8),C.gold,'n');dot(V(),'A')}if(m==='planes'){part='plane2';let pl2=plane(p.theta,0,C.purple,1.55);part='normals';arrow(V(),V(0,1.7),C.blue,'n₁');arrow(V(),mul(pl2.n,1.7),C.gold,'n₂');if(p.theta>0){line([V(0,0,-1.85),V(0,0,1.85)],C.mint,3);label(V(0,0,2),'交線')}path(t=>V(-.55*Math.sin(t),.55*Math.cos(t)),0,rad(p.theta),30,C.gold,2)}if(m==='pointplane'){part='point';let P=V(.35,p.d,.3),H=V(.35,0,.3);dot(P,'A');part='distance';line([P,H],C.gold,3);dot(H,'H',C.mint);right(H,V(.16,0),V(0,.16));label(lerp(P,H,.5),'d')}if(m==='lineplane'){part='line';let y=p.type==='平行'?1:0,u=p.type==='垂直'?V(0,1,0):p.type==='斜交'?V(.7,.8,.2):V(1,0,.4),q=V(0,y,0);arrow(add(q,mul(u,-1.65)),add(q,mul(u,1.65)),C.gold,'L');if(['斜交','垂直'].includes(p.type))dot(q,'交點');part='normal';arrow(V(),V(0,1.55),C.mint,'n')}}
+ else if(m==='line'){axes(true);part='line';arrow(V(-1.6,-1.6,-1.6),V(1.6,1.6,1.6),C.gold,'L');part='point';dot(V(p.t,p.t,p.t),'P(t)');dot(V(),'A');arrow(V(),V(.7,.7,.7),C.mint,'v')}
+ else if(['lines','skew','pointline'].includes(m)){axes(true);part='line1';arrow(V(-1.8,0,0),V(1.8,0,0),C.blue,'L₁');if(m==='pointline'){let H=V(.25,0,0),P=V(.25,p.d,0);part='point';dot(P,'P');part='distance';line([H,P],C.gold,3);dot(H,'H');right(H,V(.15,0),V(0,.15));label(lerp(P,H,.5),'d')}else{part='line2';let type=m==='skew'?'歪斜':p.type,d=m==='skew'?p.d:1.05;if(type==='平行')arrow(V(-1.8,d,0),V(1.8,d,0),C.pink,'L₂');else if(type==='重合')line([V(-1.7,0,0),V(1.7,0,0)],C.pink,2,true);else{let y=type==='歪斜'?d:0;arrow(V(0,y,-1.8),V(0,y,1.8),C.pink,'L₂');if(type==='相交')dot(V(),'交點');if(type==='歪斜'){part='distance';line([V(),V(0,d,0)],C.gold,3);dot(V(),'P');dot(V(0,d,0),'Q');right(V(),V(.15,0),V(0,.15));right(V(0,d,0),V(0,0,.15),V(0,-.15,0));label(V(.14,d/2),'d')}}}}
+ return list;
+}
+
+function rgba(hex,a){let h=hex.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`}
+function rotation(v,rx,ry){let [x,y,z]=v,c=Math.cos(ry),s=Math.sin(ry);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(rx);s=Math.sin(rx);return [x,y*c-z*s,y*s+z*c]}
+function crystal(size=1,col=C.purple){let pts=[V(0,size,0),V(0,-size,0),...Array.from({length:6},(_,i)=>V(size*.72*Math.cos(i*TAU/6),0,size*.72*Math.sin(i*TAU/6)))],a=[];for(let i=0;i<6;i++){let j=2+i,k=2+(i+1)%6;for(let t of [0,1])a.push({type:'face',pts:[pts[t],pts[j],pts[k]],color:[col,C.blue,C.gold,C.pink][(i+t)%4],alpha:.16+(i%3)*.07,part:'crystal'})}return a}
+function project(v,camera){let q=rotation(v,camera.rx,camera.ry),d=clamp(1/(1-q[2]/camera.distance),.35,2.4);return [camera.cx+q[0]*camera.scale*d,camera.cy-q[1]*camera.scale*d,q[2],d]}
+function render(ctx,objects,camera,{labels=true,glow=true}={}){
+ let queue=[];
+ for(let ob of objects){
+  let ps=ob.pts.map(v=>project(v,camera));
+  queue.push({...ob,ps,depth:ps.reduce((a,p)=>a+p[2],0)/ps.length+(ob.type==='text'?5:ob.type==='dot'?.05:0)});
+ }
+ queue.sort((a,b)=>a.depth-b.depth);
+ ctx.lineJoin='round';ctx.lineCap='round';
+ for(let ob of queue){
+  let {ps,color,type}=ob;if(!ps.length)continue;
+  if(type==='text'){
+   if(!labels)continue;
+   ctx.font=`600 ${camera.font||12}px system-ui, sans-serif`;
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.lineWidth=3;ctx.strokeStyle='#0a1029';
+   ctx.strokeText(ob.t,ps[0][0],ps[0][1]);
+   ctx.fillStyle=color;ctx.fillText(ob.t,ps[0][0],ps[0][1]);
+   continue;
+  }
+  ctx.beginPath();ctx.moveTo(ps[0][0],ps[0][1]);
+  for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1]);
+  if(type==='face'){
+   ctx.closePath();
+   let x=ps[0][0],y=ps[0][1],q=ps[Math.min(2,ps.length-1)],grad=Math.hypot(x-q[0],y-q[1])>.1?ctx.createLinearGradient(x,y,q[0],q[1]):null;
+   if(grad){grad.addColorStop(0,rgba(color,Math.min(.85,(ob.alpha||.2)*1.9)));grad.addColorStop(.55,rgba(color,(ob.alpha||.2)*.32));grad.addColorStop(1,rgba('#c9edff',(ob.alpha||.2)*.9))}
+   ctx.fillStyle=grad||rgba(color,ob.alpha||.2);ctx.fill();
+   ctx.strokeStyle=rgba(color,.33);ctx.lineWidth=.65;ctx.stroke();
+  }else if(type==='dot'){
+   ctx.beginPath();ctx.arc(ps[0][0],ps[0][1],3.8,0,TAU);ctx.fillStyle=color;
+   if(glow){ctx.shadowColor=color;ctx.shadowBlur=10}
+   ctx.fill();ctx.shadowBlur=0;
+  }else if(type==='line'){
+   ctx.strokeStyle=color;ctx.lineWidth=(ob.w||1)*Math.min(1.2,camera.scale/75+.35);
+   if(ob.dash)ctx.setLineDash([5,5]);
+   if(glow&&ob.w>=2){ctx.shadowColor=color;ctx.shadowBlur=7}
+   ctx.stroke();ctx.shadowBlur=0;ctx.setLineDash([]);
+  }
+ }
+}
+
+let current=0,focus=null,params={},auto=true,flat=false,ar=false,spread=0,zoom=1,rx=-.26,ry=.28,last=0,clock=0,stream=null,sceneObjects=[],hit=[],seen=new Set();
+let gyroActive=false,gyroBase=null;
+try{seen=new Set(JSON.parse(localStorage.getItem('prismSeen')||'[]').filter(id=>all.some(o=>o.id===id)))}catch{}
+
+const canvas=$('scene'),ctx=canvas.getContext('2d'),stage=$('stage');let W=0,H=0,dpr=1;
+function resize(){
+ let b=canvas.getBoundingClientRect();
+ dpr=Math.min(devicePixelRatio||1,2);
+ W=b.width;H=b.height;
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+new ResizeObserver(resize).observe(stage);resize();
+
+function worldObjects(){return focus?make(focus,params):groups[current].items.map(o=>make(o));}
+function recollect(){sceneObjects=worldObjects()}
+function transformed(list,offset=V(),scale=1,angle=0,expl=0){
+ let parts=[...new Set(list.map(o=>o.part))];let centers={};
+ for(let name of parts){
+  let points=list.filter(o=>o.part===name&&o.type!=='text').flatMap(o=>o.pts);
+  let center=points.length?mul(points.reduce((s,v)=>add(s,v),V()),1/points.length):V();
+  let i=parts.indexOf(name);
+  let dir=norm(center)>.35?mul(center,1/norm(center)):V(Math.cos(i*TAU/parts.length),Math.sin(i*TAU/parts.length),i%2?.4:-.4);
+  centers[name]=mul(dir,expl*1.2);
+ }
+ return list.map(o=>({...o,pts:o.pts.map(v=>add(offset,mul(rotation(add(v,centers[o.part]),0,angle),scale)))}));
+}
+
+const stars=Array.from({length:160},(_,i)=>[Math.sin(i*87.33)*.5+.5,Math.cos(i*39.73)*.5+.5,((i*31)%9)/9]);
+function backdrop(){
+ ctx.clearRect(0,0,W,H);
+ if(stage.classList.contains('camera'))return;
+ let cx=W/2,cy=H*.47;
+ let g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.65);
+ g.addColorStop(0,'#50418385');g.addColorStop(.42,'#201d5240');g.addColorStop(1,'#070d23a0');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let i=0;i<12;i++){
+  let a=i*TAU/12+clock*.025,b=a+.26,r=Math.max(W,H)*.83;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));ctx.lineTo(cx+r*Math.cos(b),cy+r*Math.sin(b));ctx.closePath();
+  let g2=ctx.createLinearGradient(cx,cy,cx+r*Math.cos(a),cy+r*Math.sin(a));
+  g2.addColorStop(0,'#c8b9ff05');g2.addColorStop(.55,['#a6ccff10','#d89aff0e','#ffcb8510'][i%3]);g2.addColorStop(1,'#a3cdff05');
+  ctx.fillStyle=g2;ctx.fill();ctx.strokeStyle='#b6c7ff10';ctx.stroke();
+ }
+ for(let [x,y,s] of stars){
+  ctx.globalAlpha=.22+s*.55;ctx.fillStyle=s>.6?'#ffe0b5':'#c1d6ff';
+  ctx.beginPath();ctx.arc(x*W,y*H,.45+s*1.15,0,TAU);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ let outer=Math.max(W,H)*.71,inner=Math.min(W,H)*.40;
+ for(let i=0;i<24;i++){
+  let a=i*TAU/24,b=(i+1)*TAU/24,m=(a+b)/2;
+  let xy=(r,t)=>[cx+r*Math.cos(t),cy+r*Math.sin(t)];
+  let p=xy(inner,a),q=xy(outer,m),r=xy(inner,b),v=xy(outer,b);
+  let col=[C.purple,C.blue,C.pink,C.gold,C.mint][i%5];
+  for(let [u,w,z] of [[p,q,r],[q,v,r]]){
+   let f=ctx.createLinearGradient(u[0],u[1],w[0],w[1]);
+   f.addColorStop(0,rgba(col,.015));f.addColorStop(.62,rgba(col,.13));f.addColorStop(1,rgba(C.white,.025));
+   ctx.beginPath();ctx.moveTo(...u);ctx.lineTo(...w);ctx.lineTo(...z);ctx.closePath();
+   ctx.fillStyle=f;ctx.fill();ctx.strokeStyle=rgba(col,.13);ctx.lineWidth=.7;ctx.stroke();
+  }
+ }
+ for(let j=0;j<3;j++){
+  ctx.beginPath();ctx.arc(cx,cy,Math.min(W,H)*(.22+j*.12),0,TAU);
+  ctx.strokeStyle=['#d0b4ff1d','#87eaff16','#ffd59e1c'][j];ctx.lineWidth=1;ctx.stroke();
+ }
+}
+
+function frame(t){
+ let dt=Math.min(.05,(t-last)/1000||.016);last=t;
+ if(auto){
+  clock+=dt;
+  if(focus)ry+=dt*.23;
+  else{ry=.28+.38*Math.sin(clock*.55);rx=-.19+.14*Math.sin(clock*.39)}
+ }
+ if(W&&H){
+  backdrop();
+  let camera={cx:W/2,cy:H*.47,rx:flat?0:rx,ry:flat?0:ry,scale:Math.min(W,H)*(focus?.18:.104)*zoom,distance:focus?10:14,font:W<500?10.5:13};
+  let obj=[];hit=[];
+  if(focus){
+   obj=transformed(sceneObjects,V(),1,0,spread);
+   if(!flat&&!ar){
+    for(let i=0;i<10;i++){
+     let a=i*TAU/10+clock*.1;
+     obj.push(...transformed(crystal(.18,i%2?C.purple:C.blue),V(3*Math.cos(a),2.55*Math.sin(a),-.7+Math.sin(a)*.5),1,clock*.3+i));
+    }
+   }
+  }else{
+   let N=groups[current].items.length,R=3.1+spread*1.3;
+   obj.push(...transformed(crystal(.95),V(),1,clock*.3));
+   for(let i=0;i<N;i++){
+    let a=i*TAU/N+PI/2;
+    let center=V(R*Math.cos(a),R*Math.sin(a),.5*Math.sin(i*2));
+    let it=groups[current].items[i];
+    obj.push(...transformed(sceneObjects[i],center,.47,flat?0:Math.sin(i)*.25,spread*.2));
+    let q=project(center,camera);
+    hit.push({x:q[0],y:q[1],r:Math.max(30,camera.scale*.92),item:it});
+    obj.push({type:'line',pts:[mul(center,.33),mul(center,.66)],color:groups[current].color,w:.9,part:'ring'});
+    obj.push(...transformed(crystal(.16),mul(center,1.22),1,i+clock*.35));
+   }
+   let ring=Array.from({length:97},(_,i)=>V(R*Math.cos(i*TAU/96),R*Math.sin(i*TAU/96),-.25));
+   obj.push({type:'line',pts:ring,color:'#55578d',w:.8});
+   for(let i=0;i<14;i++){
+    let a=i*TAU/14;
+    obj.push(...transformed(crystal(.22+(i%3)*.045,i%2?C.pink:C.mint),V(4.3*Math.cos(a),4.3*Math.sin(a),Math.sin(a*3)*.9),1,a+clock*.2));
+   }
+  }
+  render(ctx,obj,camera,{labels:!!focus,glow:true});
+  if(!focus){
+   for(let h of hit){
+    let title=h.item.title;
+    ctx.font=`600 ${W<500?10.5:12}px system-ui`;
+    let w=ctx.measureText(title).width+16,x=clamp(h.x-w/2,4,W-w-4),y=clamp(h.y+h.r*.62,55,H-96);
+    ctx.fillStyle='#10172fe8';ctx.strokeStyle='#adbbef70';ctx.lineWidth=1;
+    ctx.beginPath();ctx.roundRect(x,y,w,23,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#f4f2ff';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(title,x+w/2,y+11.5);
+    h.label=[x,y,w,23];
+   }
+  }
+ }
+ requestAnimationFrame(frame);
+}
+
+function progress(){
+ const pct=Math.round(100*seen.size/all.length);
+ $('progressText').textContent=`已探索 ${seen.size} / ${all.length} 個模型`;
+ $('progressPct').textContent=pct+'%';
+ $('progressBar').style.width=pct+'%';
+}
+function setButtons(){
+ for(let [id,v] of [['rotate',auto],['explode',spread>0],['flat',flat],['ar',ar],['gyroBtn',gyroActive]]){
+  $(id).setAttribute('aria-pressed',v);
+ }
+ $('overview').classList.toggle('active',!focus);
+ $('spread').value=Math.round(spread*100);$('spreadVal').textContent=Math.round(spread*100)+'%';
+ $('zoom').value=Math.round(zoom*100);$('zoomVal').textContent=Math.round(zoom*100)+'%';
+ stage.classList.toggle('ar',ar);
+ $('modeTag').textContent=stream?'相機實景・模擬 AR':ar?'AR 浮空模擬':flat?'正視圖・3D 投影':'3D 即時投影';
+ $('rotate').disabled=flat;
+}
+
+function buildTopics(){
+ $('topics').innerHTML='';
+ groups.forEach((g,i)=>{
+  let b=document.createElement('button');
+  b.className='topic'+(i===current?' active':'');
+  b.style.setProperty('--c',g.color);
+  b.setAttribute('aria-pressed',i===current);
+  b.innerHTML=`<span class="symbol">${g.symbol}</span><span><strong>${g.name}</strong><small>${g.desc}</small></span>`;
+  b.onclick=()=>choose(i);
+  $('topics').append(b);
+ });
+}
+
+function tiles(){
+ let box=$('tiles');box.innerHTML='';
+ groups[current].items.forEach(o=>{
+  let b=document.createElement('button');
+  b.className='tile'+(focus===o?' active':'')+(seen.has(o.id)?' done':'');
+  b.setAttribute('aria-pressed',focus===o);
+  let c=document.createElement('canvas');c.width=170;c.height=85;b.append(c);
+  let label=document.createElement('b');label.textContent=o.title;b.append(label);
+  let small=document.createElement('small');small.textContent=seen.has(o.id)?'已探索':'點擊查看';b.append(small);
+  b.onclick=()=>selectItem(o);
+  box.append(b);
+  let cc=c.getContext('2d');
+  render(cc,make(o),{cx:85,cy:43,rx:-.31,ry:.35,scale:16,distance:12,font:8},{labels:false,glow:false});
+ });
+ $('count').textContent=groups[current].items.length+' 個模型';
+}
+
+function buildInfo(){
+ let g=groups[current],d=$('details'),c=$('controls');c.innerHTML='';
+ if(!focus){
+  d.innerHTML=`<div class="en">${g.en}</div><h2>${g.name}</h2><p class="note">這是主題萬花筒。每個漂浮的幾何元件都是獨立的數學模型，點選畫面上的水晶或下方卡片即可放大探索。</p><div class="formula">${g.items.map(x=>x.title).join('<br>')}</div><p class="small">可使用「拆解距離」滑桿，將整個萬花筒展開或收合。</p>`;
+  c.innerHTML='<p class="small">請先選擇下方模型，即可調整相應的數學參數。</p>';
+  return;
+ }
+ let o=focus;
+ d.innerHTML=`<div class="en">${o.en}</div><h2>${o.title}</h2><div class="formula">${o.formula.map(s=>`<div>${s.replaceAll('<','&lt;')}</div>`).join('')}</div><p class="note">${o.note}</p><div class="example"><b>考前例題 / 提示</b><br>${o.example}</div>`;
+ if(!o.params.length)c.innerHTML='<p class="small">本模型可使用旋轉、正視圖及爆炸拆解觀察各個元件。</p>';
+ o.params.forEach(p=>{
+  let wrap=document.createElement('div');wrap.className='control';
+  let label=document.createElement('label'),val=document.createElement('span');
+  label.textContent=p.label;label.append(val);wrap.append(label);
+  let input=document.createElement(p.options?'select':'input');
+  input.id='param-'+p.key;label.htmlFor=input.id;
+  if(p.options){
+   p.options.forEach(x=>{let opt=document.createElement('option');opt.value=x;opt.textContent=x;input.append(opt)});
+  }else{
+   input.type='range';input.min=p.min;input.max=p.max;input.step=p.step;
+  }
+  input.value=params[p.key];val.textContent=params[p.key];
+  input.oninput=()=>{
+   params[p.key]=p.options?input.value:+input.value;
+   val.textContent=input.value;
+   recollect();updateRead();syncURL();
+  };
+  wrap.append(input);c.append(wrap);
+ });
+ let read=document.createElement('div');read.id='readout';read.className='readout';c.append(read);updateRead();
+}
+
+function updateRead(){let x=$('readout');if(x&&focus)x.textContent=focus.read?focus.read(params):''}
+
+function syncURL(){
+ try{
+  const u=new URL(location.href);
+  if(focus){
+   u.searchParams.set('m',focus.id);
+   u.searchParams.delete('g');
+  }else{
+   u.searchParams.set('g',current+1);
+   u.searchParams.delete('m');
+  }
+  history.replaceState(null,'',u.toString());
+ }catch{}
+}
+
+function choose(i,skipUrl=false){
+ current=i;focus=null;spread=0;zoom=1;flat=false;rx=-.18;ry=.22;auto=true;
+ recollect();buildTopics();tiles();buildInfo();
+ $('sceneLabel').textContent='KALEIDOSCOPE / 0'+(i+1);
+ $('sceneTitle').textContent=groups[i].name+' · 萬花筒';
+ $('hint').textContent='拖曳旋轉 · 滾輪／雙指縮放 · 點選模型';
+ setButtons();progress();
+ if(!skipUrl)syncURL();
+}
+
+function selectItem(o,skipUrl=false){
+ current=o.g;focus=o;params=defaults(o);spread=0;zoom=1;flat=false;rx=-.21;ry=.28;auto=false;
+ seen.add(o.id);
+ try{localStorage.setItem('prismSeen',JSON.stringify([...seen]))}catch{}
+ recollect();buildTopics();tiles();buildInfo();
+ $('sceneLabel').textContent='FOCUS / '+String(all.indexOf(o)+1).padStart(2,'0');
+ $('sceneTitle').textContent=o.title;
+ $('hint').textContent='拖曳旋轉 · 滾輪／雙指縮放 · 調整右側參數';
+ setButtons();progress();
+ if(!skipUrl)syncURL();
+ if(stage.getBoundingClientRect().top<90||innerWidth<720)stage.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+/* 上一題 / 下一題導覽 */
+$('prevModel').onclick=()=>{
+ const idx=focus?all.indexOf(focus):0;
+ selectItem(all[(idx-1+all.length)%all.length]);
+};
+$('nextModel').onclick=()=>{
+ const idx=focus?all.indexOf(focus):-1;
+ selectItem(all[(idx+1)%all.length]);
+};
+
+$('home').onclick=()=>choose(0);
+$('overview').onclick=()=>choose(current);
+$('random').onclick=()=>selectItem(all[Math.floor(Math.random()*all.length)]);
+$('rotate').onclick=()=>{auto=!auto;setButtons()};
+$('explode').onclick=()=>{spread=spread>0?0:.65;setButtons()};
+$('flat').onclick=()=>{flat=!flat;if(flat)auto=false;setButtons()};
+$('ar').onclick=()=>{ar=!ar;setButtons()};
+$('reset').onclick=()=>{
+ rx=-.21;ry=.28;zoom=1;spread=0;flat=false;gyroBase=null;
+ if(focus){params=defaults(focus);recollect();buildInfo()}
+ setButtons();
+};
+$('spread').oninput=e=>{spread=+e.target.value/100;setButtons()};
+$('zoom').oninput=e=>{zoom=+e.target.value/100;setButtons()};
+$('full').onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await stage.requestFullscreen();
+ }catch{toast('此瀏覽器不支援全螢幕。')}
+};
+
+/* 手機陀螺儀體感視角（iOS 13+ 與 Android 支援） */
+function handleGyro(e){
+ if(!gyroActive||e.beta==null||e.gamma==null)return;
+ if(!gyroBase)gyroBase={b:e.beta,g:e.gamma};
+ const db=clamp((e.beta-gyroBase.b)*0.012,-0.6,0.6);
+ const dg=clamp((e.gamma-gyroBase.g)*0.015,-0.8,0.8);
+ auto=false;flat=false;
+ rx=-0.22+db;ry=0.28+dg;
+ setButtons();
+}
+$('gyroBtn').onclick=async()=>{
+ if(gyroActive){
+  gyroActive=false;gyroBase=null;
+  window.removeEventListener('deviceorientation',handleGyro);
+  setButtons();toast('已關閉體感視角');return;
+ }
+ try{
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+   const res=await DeviceOrientationEvent.requestPermission();
+   if(res!=='granted')throw new Error('denied');
+  }
+  gyroActive=true;gyroBase=null;
+  window.addEventListener('deviceorientation',handleGyro);
+  setButtons();toast('已開啟手機體感！輕輕傾斜手機可觀察立體視差');
+ }catch{
+  toast('此裝置不支援或未允許體感感測器，可直接使用手指拖曳旋轉。');
+ }
+};
+
+/* 畫布截圖存檔 */
+$('snapshot').onclick=()=>{
+ try{
+  const link=document.createElement('a');
+  link.download=`PrismLab_${focus?focus.id:'topic'+(current+1)}.png`;
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+  toast('已下載目前模型畫面截圖！');
+ }catch{toast('無法匯出截圖')}
+};
+
+/* 指標與雙指縮放 */
+let pointers=new Map(),dragged=false,start=null,dist=0;
+canvas.addEventListener('pointerdown',e=>{
+ canvas.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pointers.size===1){start=[e.clientX,e.clientY];dragged=false;dist=0}
+ else{dragged=true;dist=norm(sub([...pointers.values()][0],[...pointers.values()][1]))}
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!pointers.has(e.pointerId))return;
+ let old=pointers.get(e.pointerId);
+ pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pointers.size===2){
+  let a=[...pointers.values()],d=norm(sub(a[0],a[1]));
+  if(dist>0)zoom=clamp(zoom*d/dist,.55,1.8);
+  dist=d;dragged=true;setButtons();
+ }else{
+  if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>4)dragged=true;
+  if(dragged){
+   auto=false;flat=false;
+   ry+=(e.clientX-old[0])*.008;
+   rx=clamp(rx+(e.clientY-old[1])*.008,-PI,PI);
+   setButtons();
+  }
+ }
+});
+function up(e){
+ pointers.delete(e.pointerId);
+ if(!pointers.size&&!dragged&&!focus&&e.type==='pointerup'){
+  let b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  let h=hit.find(h=>h.label&&x>=h.label[0]&&x<=h.label[0]+h.label[2]&&y>=h.label[1]&&y<=h.label[1]+h.label[3])
+      ||hit.filter(h=>Math.hypot(x-h.x,y-h.y)<h.r).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];
+  if(h)selectItem(h.item);
+ }
+ if(!pointers.size)start=null;
+}
+canvas.addEventListener('pointerup',up);
+canvas.addEventListener('pointercancel',up);
+canvas.addEventListener('wheel',e=>{
+ e.preventDefault();
+ zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.55,1.8);
+ setButtons();
+},{passive:false});
+
+let timeout;
+function toast(t){
+ $('toast').textContent=t;
+ $('toast').classList.add('show');
+ clearTimeout(timeout);
+ timeout=setTimeout(()=>$('toast').classList.remove('show'),4500);
+}
+
+/* 相機背景 */
+$('camera').onclick=async()=>{
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;$('video').srcObject=null;
+  stage.classList.remove('camera');
+  $('camera').textContent='▣ 開啟相機背景（實景疊加）';
+  setButtons();return;
+ }
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw Error('unavailable');
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  $('video').srcObject=stream;await $('video').play();
+  ar=true;stage.classList.add('camera');
+  $('camera').textContent='▣ 關閉相機背景';
+  setButtons();
+ }catch{
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+  toast('無法取得相機。請使用 HTTPS 網址開啟並允許相機權限；仍可使用 AR 模擬。');
+ }
+};
+window.addEventListener('pagehide',()=>stream?.getTracks().forEach(t=>t.stop()));
+
+/* 複製連結與 QR Code 分享視窗 */
+function getShareURL(){
+ try{
+  const u=new URL(location.href);
+  if(focus){u.searchParams.set('m',focus.id);u.searchParams.delete('g')}
+  else{u.searchParams.set('g',current+1);u.searchParams.delete('m')}
+  return u.toString();
+ }catch{return location.href}
+}
+
+$('copyLink').onclick=async()=>{
+ const url=getShareURL();
+ try{
+  await navigator.clipboard.writeText(url);
+  toast('已複製目前模型專屬連結！');
+ }catch{
+  toast('目前網址：'+url);
+ }
+};
+
+function openQRModal(){
+ const defaultUrl=getShareURL();
+ const isLocal=location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+ const targetLabel=focus?`直達模型：【${focus.title}】`:`直達章節：【${groups[current].name}】`;
+
+ modal(`
+  <h2>📲 課堂投影 · 學生手機掃碼進入</h2>
+  <p class="note" style="margin-top:0">讓學生用手機相機或 LINE 掃描下方 QR Code，即可免安裝 App 直接進入互動 3D 頁面（目前設定為 <b>${targetLabel}</b>）。</p>
+  ${isLocal?`<div class="qrWarn">⚠️ 偵測到您目前正以本機檔案（<code>file://</code>）開啟。學生手機無法直接掃描本機路徑，請將此 HTML 檔案上傳至 <b>GitHub Pages / Netlify / Google 雲端或學校網頁空間</b>，並將產生的 <code>https://...</code> 網址貼入下方欄位，QR Code 會即時自動更新！</div>`:''}
+  <div class="qrWrap">
+   <div class="qrBox">
+    <div id="qrSvgHost"></div>
+    <div class="qrCaption" id="qrCaption">${focus?focus.title:'數學立體圖形萬花筒'}</div>
+   </div>
+   <div>
+    <div class="qrField">
+     <label for="qrUrlInput">網址（可貼上部署後的公開網址，即時產生 QR Code）</label>
+     <input id="qrUrlInput" type="url" value="${defaultUrl.replaceAll('"','&quot;')}" placeholder="https://example.com/math_AR.html">
+    </div>
+    <div class="qrField">
+     <label for="qrPresetSelect">指定學生掃碼後直接開啟的單元：</label>
+     <select id="qrPresetSelect" style="width:100%;background:#0b1128;border:1px solid #8ea3eb66;color:#fff;padding:9px;border-radius:10px">
+      <option value="">首頁總覽（多項式萬花筒）</option>
+      ${groups.map((g,gi)=>`<optgroup label="${g.name}">
+       <option value="g=${gi+1}" ${!focus&&current===gi?'selected':''}>【章節】${g.name}萬花筒</option>
+       ${g.items.map(it=>`<option value="m=${it.id}" ${focus?.id===it.id?'selected':''}>${it.title}（${it.en}）</option>`).join('')}
+      </optgroup>`).join('')}
+     </select>
+    </div>
+    <div class="qrActions">
+     <button id="dlQrPng">⬇ 下載高解析 QR Code (PNG)</button>
+     <button id="copyQrUrl">🔗 複製網址</button>
+    </div>
+    <p class="small" style="margin-top:10px">小技巧：將下載的 QR Code 貼在學習單或簡報上，學生掃描就能直接跳轉到對應的立體圖形！</p>
+   </div>
+  </div>
+ `);
+
+ const input=$('qrUrlInput'), sel=$('qrPresetSelect'), host=$('qrSvgHost'), cap=$('qrCaption');
+ const renderQR=()=>{
+  const val=input.value.trim()||'https://example.com';
+  try{
+   host.innerHTML=QRGen.toSVG(val,3);
+  }catch(err){
+   host.innerHTML=`<div style="color:#b00020;font-size:12px;padding:20px;text-align:center">${err.message}</div>`;
+  }
+ };
+ renderQR();
+
+ input.oninput=renderQR;
+ sel.onchange=()=>{
+  try{
+   const u=new URL(input.value.trim()||location.href);
+   u.searchParams.delete('g');u.searchParams.delete('m');
+   if(sel.value){
+    const [k,v]=sel.value.split('=');
+    u.searchParams.set(k,v);
+   }
+   input.value=u.toString();
+   cap.textContent=sel.options[sel.selectedIndex].text.replace(/^【章節】/,'');
+   renderQR();
+  }catch{}
+ };
+ $('copyQrUrl').onclick=async()=>{
+  try{await navigator.clipboard.writeText(input.value.trim());toast('已複製 QR Code 對應網址！')}
+  catch{toast('請手動複製欄位中的網址')}
+ };
+ $('dlQrPng').onclick=()=>{
+  const svg=host.querySelector('svg');
+  if(!svg)return;
+  const xml=new XMLSerializer().serializeToString(svg);
+  const img=new Image();
+  img.onload=()=>{
+   const c=document.createElement('canvas');c.width=900;c.height=980;
+   const g=c.getContext('2d');
+   g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);
+   g.drawImage(img,50,40,800,800);
+   g.fillStyle='#101736';g.font='bold 34px system-ui, "Microsoft JhengHei", sans-serif';
+   g.textAlign='center';
+   g.fillText('數學立體圖形萬花筒 · 掃碼互動',450,885);
+   g.fillStyle='#4a588a';g.font='24px system-ui, "Microsoft JhengHei", sans-serif';
+   g.fillText(cap.textContent,450,930);
+   const a=document.createElement('a');
+   a.download='PrismLab_QRCode.png';
+   a.href=c.toDataURL('image/png');
+   a.click();
+   toast('已下載高解析課堂 QR Code 圖檔！');
+  };
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+ };
+}
+
+$('qrShare').onclick=openQRModal;
+$('qrCurrent').onclick=openQRModal;
+
+/* 測驗與說明視窗 */
+const questions=[
+ ['判別式 D=0 時，二次方程有何實根？',['兩相異實根','一個重根','無實根'],1,'D=0 時兩根重合。','discriminant'],
+ ['f(x)=x²−1 除以 x−2 的餘式？',['0','1','3'],2,'代入 x=2 得 4−1=3。','remainder'],
+ ['y=2(x−1)²−1 的頂點？',['(1,−1)','(−1,1)','(2,−1)'],0,'頂點式 y=a(x−h)²+k 的頂點為 (h,k)。','quadratic'],
+ ['sin 30° 等於？',['√3/2','1/2','1'],1,'30° 的對邊是斜邊一半。','special'],
+ ['第三象限中哪個三角比為正？',['sin','cos','tan'],2,'第三象限 sin、cos 皆負，因此 tan 正。','quadrants'],
+ ['已知 b=c=2，夾角 A=90°，面積？',['2','4','1'],0,'½×2×2×sin90°=2。','area'],
+ ['球面座標 β 代表？',['經度','緯度','半徑'],1,'α 經度、β 緯度。','sphere'],
+ ['切面平行圓錐母線且不過頂點，截線為？',['橢圓','雙曲線','拋物線'],2,'切面平行母線時為拋物線。','conic'],
+ ['ISO A 系列紙張長寬比？',['φ:1','√2:1','2:1'],1,'對半後比例保持 √2:1。','silver'],
+ ['若兩平面法向量互相垂直，則兩平面？',['互相垂直','平行','重合'],0,'平面夾角由法向量夾角決定。','planes'],
+ ['歪斜線的特徵？',['平行且不同線','不平行且無共同點','有共同點'],1,'歪斜線不共平面。','lines'],
+ ['點到直線的最短線段？',['與直線垂直','與直線平行','任意斜線'],0,'最短線段是到垂足的垂線。','pointline']
+];
+
+function modal(html){$('modalBody').innerHTML=html;if(!$('modal').open)$('modal').showModal()}
+$('close').onclick=()=>$('modal').close();
+$('help').onclick=()=>modal('<h2>如何探索萬花筒？</h2><div class="note"><p>1. 左側選擇四大主題，中央會展開該章所有模型。</p><p>2. 點擊漂浮模型或下方圖形卡片，進入獨立觀察。</p><p>3. 滑鼠拖曳或單指拖曳可旋轉；滾輪、雙指或縮放滑桿可縮放。</p><p>4. 手機用戶可點擊右上角「🧭 體感」傾斜觀察，或開啟「相機背景」將模型疊加在課本上。</p><p>5. 點擊上方「⊞ 手機掃碼」可生成專屬 QR Code，讓全班同學掃描直達指定單元。</p><p>6. 本網頁採單一 HTML 檔案架構，無任何外部套件依賴，可離線使用。</p></div>');
+$('notes').onclick=()=>{
+ modal('<h2>考前速讀 · 全部公式</h2>'+groups.map(g=>`<h3>${g.name}</h3><div class="notesGrid">${g.items.map(o=>`<article class="noteCard"><h3>${o.title}</h3>${o.formula.map(f=>`<p>${f.replaceAll('<','&lt;')}</p>`).join('')}<button data-open="${o.id}">探索模型 ↗</button></article>`).join('')}</div>`).join(''));
+ $('modalBody').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$('modal').close();selectItem(all.find(o=>o.id===b.dataset.open))});
+};
+
+let quizSet=[],qi=0,score=0;
+function quizPage(){
+ if(qi>=quizSet.length){
+  modal(`<h2>練習完成</h2><h3>得分 ${score} / ${quizSet.length}</h3><button id="again">重新抽題</button>`);
+  $('again').onclick=startQuiz;return;
+ }
+ let q=quizSet[qi];
+ modal(`<div class="eyebrow">QUESTION ${qi+1} / ${quizSet.length}　答對 ${score} 題</div><h2>${q[0]}</h2><div class="quizOptions">${q[1].map((v,i)=>`<button data-answer="${i}">${String.fromCharCode(65+i)}. ${v}</button>`).join('')}</div><p id="feedback" class="note" aria-live="polite"></p><button id="review" hidden>查看相關模型</button> <button id="next" disabled>下一題 →</button>`);
+ let opts=[...$('modalBody').querySelectorAll('[data-answer]')];
+ opts.forEach((b,i)=>b.onclick=()=>{
+  opts.forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('correct')});
+  if(i===q[2])score++;else b.classList.add('wrong');
+  $('feedback').textContent=(i===q[2]?'✓ 正確！':'再複習一下。')+q[3];
+  $('next').disabled=false;$('review').hidden=false;
+ });
+ $('review').onclick=()=>{$('modal').close();selectItem(all.find(o=>o.id===q[4]))};
+ $('next').onclick=()=>{qi++;quizPage()};
+}
+function startQuiz(){
+ quizSet=[...questions];
+ for(let i=quizSet.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[quizSet[i],quizSet[j]]=[quizSet[j],quizSet[i]]}
+ quizSet=quizSet.slice(0,6);qi=0;score=0;quizPage();
+}
+$('quiz').onclick=startQuiz;
+
+/* 支援網址參數直達特定模型或章節（方便 QR Code 掃描直達） */
+(function initFromURL(){
+ try{
+  const sp=new URLSearchParams(location.search);
+  const mId=sp.get('m');
+  const gIdx=parseInt(sp.get('g'),10);
+  if(mId){
+   const found=all.find(o=>o.id===mId);
+   if(found){selectItem(found,true);return;}
+  }
+  if(gIdx>=1&&gIdx<=groups.length){
+   choose(gIdx-1,true);return;
+  }
+ }catch{}
+ choose(0,true);
+})();
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
